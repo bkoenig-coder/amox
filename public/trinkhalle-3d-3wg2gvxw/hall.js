@@ -158,10 +158,18 @@ box(venue,dark,1.3,2.25,.05,2.35,1.12,Z1-.03);mesh(new T.PlaneGeometry(1.1,2.05)
 const seat=M('#d8d4cc',{roughness:.5}),top=M('#a87443',{roughness:.5}),grey=M('#83796c'),legG=new T.CylinderGeometry(.018,.018,1,8);
 const legs=(p,m,x,z,w,d,h,y=0)=>{for(const a of[-1,1])for(const b of[-1,1]){const l=mesh(legG,m,p,x+a*w/2,y+h/2,z+b*d/2);l.scale.set(1.3,h,1.3)}};
 const stool=(x,z)=>{mesh(new T.CylinderGeometry(.17,.17,.045,20),seat,venue,x,.74,z);legs(venue,dark,x,z,.24,.24,.74);shade(venue,x,z,.6,.6)};
-const highs=[[-3.2,.5],[-1.4,.5],[-3.1,2.0],[-1.2,1.9]];
+const highs=[[.75,-3.0],[.8,-.95]];
 for(const[x,z]of highs){box(venue,top,.7,.05,.7,x,1.09,z);legs(venue,dark,x,z,.6,.6,1.07);shade(venue,x,z,1.3,1.3);stool(x-.62,z+.1);stool(x+.6,z-.15);stool(x+.05,z+.62)}
-const lows=[-4.2,-1.7,.8];
-for(const z of lows){box(venue,grey,.8,.055,1.9,3.35,.75,z);legs(venue,dark,3.35,z,.66,1.7,.73);shade(venue,3.35,z,1.9,2.8);box(venue,top,.3,.05,1.8,2.62,.46,z);legs(venue,dark,2.62,z,.2,1.6,.44);box(venue,top,.42,.05,2.2,X1-.4,.46,z);box(venue,orange,.42,.42,2.2,X1-.4,.23,z)}
+const lows=[-4.2,-1.7,.8],AL=2.3,xV=new T.Group(),xD=new T.Group(),xF=new T.Group(),yV=new T.Group(),yD=new T.Group(),yF=new T.Group();venue.add(xV,yV);dec.add(xD,yD);folk.add(xF,yF); // x*: table beside the stage, y*: table at the side wall, where the photo corner used to be
+const aisle=(p,z)=>{box(p,grey,.8,.055,AL,3.35,.75,z);legs(p,dark,3.35,z,.66,AL-.2,.73);shade(p,3.35,z,1.9,3);box(p,top,.3,.05,AL-.1,2.62,.46,z);legs(p,dark,2.62,z,.2,AL-.3,.44);box(p,top,.42,.05,AL+.2,X1-.4,.46,z);box(p,orange,.42,.42,AL+.2,X1-.4,.23,z)};
+for(const z of lows)aisle(venue,z);aisle(xV,-6.7);
+// every long table seats 8, four on each side
+// rows of long wooden tables with chairs in the main hall, between the photo corner and the bar
+const NZ=1.0,NL=2.5,rows=[-3.55,-1.55,.4],plank=M('#8a7a66',{roughness:.75}),chairW=M('#b98a55',{roughness:.55});
+const chair=(v,x,z,d)=>{box(v,chairW,.38,.03,.38,x,.46,z);box(v,chairW,.025,.2,.38,x+d*.2,.78,z);legs(v,dark,x,z,.3,.3,.45);for(const k of[-.15,.15])box(v,dark,.02,.42,.02,x+d*.19,.68,z+k)};
+const long=(v,x,Z)=>{for(const k of[-.27,0,.27])box(v,plank,.255,.05,NL,x+k,.75,Z);for(const k of[-1,1]){box(v,plank,.7,.08,.08,x,.68,Z+k*.95);for(const q of[-.28,.28])box(v,plank,.08,.7,.08,x+q,.35,Z+k*.95)}shade(v,x,Z,1.9,3.3);
+ for(let i=0;i<4;i++){const z=Z-.93+i*.62;chair(v,x+.6,z,1);if(x>-3)chair(v,x-.6,z,-1)}}
+const YZ=-1.95;for(const x of rows)long(venue,x,NZ);long(yV,rows[0],YZ);
 box(venue,top,.36,.05,9,X0+.36,.46,-.6);for(let z=-4.8;z<4;z+=1.4)box(venue,dark,.3,.44,.04,X0+.36,.22,z);
 
 // venue's own Christmas things: fir swags and paper stars
@@ -205,8 +213,9 @@ garland(dec,t=>[SX-2.45-.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);garland(dec,t=>[
 // lottery table
 {const x=.75,z=-7.1;box(dec,blueC,1,.78,.6,x+.0,.39,z);box(dec,gold,1.02,.03,.62,x,.79,z);const b=box(dec,new T.MeshPhysicalMaterial({color:C('#dfe8ff'),transparent:true,opacity:.28,roughness:.05}),.34,.34,.34,x-.22,.98,z);for(let i=0;i<16;i++)box(dec,i%2?pearl:gold,.09,.01,.05,x-.22+rnd(-.12,.12),.84+rnd(.14),z+rnd(-.12,.12),rnd(3)).rotation.x=rnd(1);gift(dec,blueB,gold,.24,x+.22,z,.3,.8);shade(dec,x,z,1.7,1.2)}
 // tables: runners, LED candles, small baubles
-const candle=(x,y,z)=>{cyl(dec,pearl,.03,.1,x,y+.05,z);ball(dec,lampIn,.014,x,y+.12,z,1.6);glow(dec,'#ffb65a',.3,x,y+.13,z,.75)};
-for(const z of lows){box(dec,blueC,.34,.008,1.94,3.35,.782,z);for(const s of[-1,1])box(dec,blueC,.34,.2,.008,3.35,.68,z+s*.955);candle(3.35,.785,z-.5);candle(3.35,.785,z+.5);ball(dec,gold,.05,3.42,.835,z+.05);ball(dec,blueB,.04,3.3,.825,z-.06);ball(dec,pearl,.035,3.36,.82,z+.17)}
+const candle=(x,y,z,p=dec)=>{cyl(p,pearl,.03,.1,x,y+.05,z);ball(p,lampIn,.014,x,y+.12,z,1.6);glow(p,'#ffb65a',.3,x,y+.13,z,.75)};
+const dress=(p,x,z,L)=>{box(p,blueC,.34,.008,L+.04,x,.782,z);for(const s of[-1,1])box(p,blueC,.34,.2,.008,x,.68,z+s*(L/2+.02));candle(x,.785,z-L*.27,p);candle(x,.785,z+L*.27,p);ball(p,gold,.05,x+.07,.835,z+.05);ball(p,blueB,.04,x-.05,.825,z-.06);ball(p,pearl,.035,x+.01,.82,z+.17)};
+for(const z of lows)dress(dec,3.35,z,AL);dress(xD,3.35,-6.7,AL);for(const x of rows)dress(dec,x,NZ,NL);dress(yD,rows[0],YZ,NL);
 for(const[x,z]of highs){mesh(new T.CylinderGeometry(.2,.2,.008,28),blueC,dec,x,1.12,z);candle(x,1.12,z);ball(dec,gold,.035,x+.1,1.16,z+.04)}
 // bar front
 {const a=[],X=CX+.46;for(let i=0;i<4;i++)a.push(...swag(dec,V(X,1.0,CZ0+i*1.5),V(X,1.0,CZ0+1.5+i*1.5),.24,46));bulbs(dec,a.filter((_,i)=>i%2===0).map(v=>v.clone().add(V(.07,0,0))),'#ffc56a',.12);for(let i=0;i<5;i++)ball(dec,i%2?gold:blueB,.075,X+.06,.95,CZ0+i*1.5)}
@@ -217,7 +226,7 @@ const wall=new T.Group();dec.add(wall);
  mesh(new T.PlaneGeometry(3,2),M('#dcdcdc'),wall,0,1.5,-.01,0,Math.PI);
  for(const s of[-1,1])garland(wall,t=>[s*(1.66+.1*Math.sin(t*7+s)),.12+t*(s>0?2.5:2.0),.05],s>0?36:28,.125);
  box(wall,blueC,3,.012,1.9,0,.008,1);gift(wall,blueB,gold,.36,-1.2,.4,.3);gift(wall,pearl,gold,.27,-.85,.55,-.4);gift(wall,gold,blueB,.3,1.2,.42,.5);shade(wall,0,.1,4,1)}
-const spots=[[X0+.32,0,-1.9,Math.PI/2],[3.07,0,Z0+.35,0],[SX,SY-.02,Z0+.35,0]];
+const spots=[[X0+.32,0,-5.45,Math.PI/2],[3.07,0,Z0+.35,0],[SX,SY-.02,Z0+.35,0]];
 
 // ---------- guests ----------
 const skin=['#e0ac86','#d49a72','#c98d66','#e8b896'].map(c=>M(c,{roughness:.7})),hair=['#15100e','#221712','#0c0b0d'].map(c=>M(c,{roughness:.5})),cloth=['#14161f','#1b2450','#7a1530','#0e5a4a','#e9e4da','#c79a3c','#3c2258','#26262b','#20409a'].map(c=>M(c,{roughness:.75}));
@@ -230,9 +239,11 @@ const person=(x,z,ry,o={})=>{const g=new T.Group();g.position.set(x,o.y||0,z);g.
  const arms=[-1,1].map(q=>{const p=new T.Group();p.position.set(q*.22,1.38,0);b.add(p);mesh(armG,dress?s:c,p,0,-.25,0);ball(p,s,.05,0,-.52,0);p.rotation.z=q*.12;if(o.up)p.rotation.z=q*rnd(2.1,2.8);else if(o.hold&&q>0){p.rotation.x=-1.15;const gl=mesh(new T.CylinderGeometry(.032,.018,.16,12),glass[2],p,0,-.56,.05,1.15)}else if(o.sit||o.dj)p.rotation.x=-.95;return p});
  shade(g,0,0,.75,.75);if(o.dance)dancers.push([b,arms,rnd(6.28),rnd(.85,1.2),b.position.y]);return g};
 person(SX,Z0+.62,0,{y:SY,dress:false,dj:1,dance:.3});
-for(let i=0;i<19;i++){const a=i*2.4,r=.62*Math.sqrt(i+.6);const px=-1.3+Math.cos(a)*r*.95,pz=-5.2+Math.sin(a)*r*.7;if(px<-1.5&&pz>-4.5)continue;person(px,pz,rnd(6.28),{dance:1,up:i%3===0})}
-for(const[x,z]of highs){person(x-.62,z-.5,.9,{hold:1});person(x+.68,z+.45,-2.2,{hold:1})}
-for(const z of lows)for(const d of[-.55,.45]){person(2.62,z+d,Math.PI/2,{sit:1});person(X1-.42,z+d+.05,-Math.PI/2,{sit:1})}
+for(let i=0;i<14;i++){const a=i*2.4,r=.7*Math.sqrt(i+.6);const px=.02+Math.cos(a)*r*.48,pz=-5.5+Math.sin(a)*r*.72;person(px,pz,rnd(6.28),{dance:1,up:i%3===0})}
+{const[x,z]=highs[0];person(x-.62,z-.45,.9,{hold:1});person(x+.5,z+.6,-2.4,{hold:1})}
+for(const z of[...lows,-6.7]){const n=folk.children.length;for(let i=0;i<4;i++){const d=-.84+i*.56;person(2.62,z+d,Math.PI/2,{sit:1});person(X1-.42,z+d,-Math.PI/2,{sit:1})}if(z<-6)for(const p of folk.children.slice(n))xF.add(p)}
+const diners=(x,Z)=>{for(let i=0;i<4;i++){const z=Z-.93+i*.62;person(x+.6,z,-Math.PI/2,{sit:1});person(x>-3?x-.6:X0+.4,z,Math.PI/2,{sit:1})}};
+for(const x of rows)diners(x,NZ);{const n=folk.children.length;diners(rows[0],YZ);for(const p of folk.children.slice(n))yF.add(p)}
 person(-.1,5.75,Math.PI/2,{dress:false,dj:1});person(-.1,7.0,Math.PI/2,{dj:1});for(const z of[3.7,4.3,6.3])person(CX+.95+rnd(.15),z,-Math.PI/2+rnd(-.35,.35),{hold:1});
 const posers=new T.Group();{const n=folk.children.length;[[-1.12,.95],[-.68,.85],[1.0,.9]].forEach(([x,z],i)=>person(x,z,i===2?-.25:.2,{dress:i!==1,hold:i===2}));for(const p of folk.children.slice(n))posers.add(p);wall.add(posers)}
 
@@ -242,8 +253,8 @@ const join=(root,skip=()=>false)=>{root.updateMatrixWorld(true);const inv=root.m
  for(const[m,a]of by){if(a.length<2)continue;const gs=a.map(o=>{const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));return g}),out=new T.BufferGeometry();
   for(const[k,n]of[['position',3],['normal',3],['uv',2]]){const arr=new Float32Array(gs.reduce((t,g)=>t+g.attributes.position.count*n,0));let i=0;for(const g of gs){if(g.attributes[k])arr.set(g.attributes[k].array,i);i+=g.attributes.position.count*n}out.setAttribute(k,new T.BufferAttribute(arr,n))}
   a.forEach(o=>o.removeFromParent());root.add(new T.Mesh(out,m))}};
-const live=new Set([scrOn,wall,dec.userData.desk,...spin]);join(venue,o=>o===screen);join(dec,o=>live.has(o));join(wall,o=>o===posers);join(posers);
-{const mov=new Set(dancers.map(d=>d[0].parent)),limbs=new Set(dancers.flatMap(d=>d[1]));for(const[b,a]of dancers){join(b,o=>limbs.has(o));a.forEach(q=>join(q))}join(folk,o=>mov.has(o))}
+const live=new Set([xD,yD,scrOn,wall,dec.userData.desk,...spin]);join(venue,o=>o===screen||o===xV||o===yV);for(const g of[xV,xD,xF,yV,yD,yF])join(g);join(dec,o=>live.has(o));join(wall,o=>o===posers);join(posers);
+{const mov=new Set([xF,yF,...dancers.map(d=>d[0].parent)]),limbs=new Set(dancers.flatMap(d=>d[1]));for(const[b,a]of dancers){join(b,o=>limbs.has(o));a.forEach(q=>join(q))}join(folk,o=>mov.has(o))}
 
 // ---------- light ----------
 const hemi=new T.HemisphereLight(C('#ffe7c8'),C('#50341f'),.55);S.add(hemi);
@@ -256,10 +267,10 @@ const key=new T.SpotLight(C('#fff1dc'),2.2,9,.62,.7,1.2);S.add(key,key.target);
 const view={x:0,y:1.6,z:0,yaw:0,pitch:0},orb={a:innerWidth/innerHeight<.8?2.75:2.15,e:1.05,r:18.5};let fly=null;
 const aim=(p,t)=>{const d=V(t[0]-p[0],t[1]-p[1],t[2]-p[2]);return{x:p[0],y:p[1],z:p[2],yaw:Math.atan2(-d.x,-d.z),pitch:Math.atan2(d.y,Math.hypot(d.x,d.z))}};
 const tall=()=>innerWidth/innerHeight<.8;
-const shot=()=>{const s=spots[place],n=[Math.sin(s[3]),Math.cos(s[3])],d=place===2?6.2:(tall()?5.5:4.3);
- return{enter:()=>aim([.8,1.7,2.55],[-1.75,1.5,-8]),stage:()=>aim([-1.2,2.4,tall()?-2.3:-3.1],[SX,1.05,-9]),bar:()=>tall()?aim([3.0,2.3,8.6],[.2,1.05,4.4]):aim([3.35,2.4,7.9],[-.2,1.05,4.9]),dately:()=>aim([1.75,1.6,2.9],[3.6,1.0,-3.2]),photo:()=>aim([Math.min(4.3,s[0]+n[0]*d+(place===1?-.5:0)),place===2?2.4:1.62,s[2]+n[1]*d],[s[0],1.42,s[2]])}[stop]()};
+const shot=()=>{const s=spots[place],n=[Math.sin(s[3]),Math.cos(s[3])],d=place===2?6.2:tall()?5.5:place?4.3:3.5;
+ return{enter:()=>aim([.75,2.4,2.75],[-1.7,.95,-6]),stage:()=>aim([-1.2,2.4,tall()?-2.3:-3.1],[SX,1.05,-9]),bar:()=>tall()?aim([3.0,2.3,8.6],[.2,1.05,4.4]):aim([3.35,2.4,7.9],[-.2,1.05,4.9]),dately:()=>aim([1.75,1.6,2.9],[3.6,1.0,-3.2]),photo:()=>aim([Math.min(4.3,s[0]+n[0]*d+(place===1?-.5:0)),place===2?2.4:place===1&&tall()?2.15:1.62,s[2]+n[1]*d],[s[0],1.42,s[2]])}[stop]()};
 const setWall=()=>{const s=spots[place];wall.position.set(s[0],s[1],s[2]);wall.rotation.y=s[3];const n=V(Math.sin(s[3]),0,Math.cos(s[3]));key.position.copy(wall.position).addScaledVector(n,3).setY(3.05);key.target.position.copy(wall.position).setY(1.35);
- scrOn.visible=place!==2;posers.visible=place!==2};
+ scrOn.visible=place!==2;xV.visible=xD.visible=xF.visible=place!==1;posers.visible=place!==2};
 const go=(first)=>{const to=stop==='all'?null:shot();if(first||still){if(to)Object.assign(view,to);fly=null}else if(to){let from={...view};if(fly&&fly.orb||wasAll){from=aim([cam.position.x,cam.position.y,cam.position.z],[0,0,-1])}let dy=(to.yaw-from.yaw)%(2*Math.PI);if(dy>Math.PI)dy-=2*Math.PI;if(dy<-Math.PI)dy+=2*Math.PI;fly={from,to:{...to,yaw:from.yaw+dy},t:0}}wasAll=stop==='all'};
 let wasAll=false;
 const ui=()=>{const t=TXT[lang];document.documentElement.lang=lang;$('h').textContent=t.h;$('how').textContent=t.how;$('note').textContent=t.note;$('back').textContent=t.back;for(const k of['lang','deco','ppl','party'])$(k).textContent=t[k];
@@ -267,7 +278,7 @@ const ui=()=>{const t=TXT[lang];document.documentElement.lang=lang;$('h').textCo
  $('cap').innerHTML=`<b>${t.s[stop][0]}</b>${t.s[stop][1]}`;
  $('stops').innerHTML=Object.keys(t.s).map(k=>`<button id="s-${k}" data-s="${k}" aria-pressed="${k===stop}">${t.s[k][0]}</button>`).join('');
  $('place').hidden=stop!=='photo';$('place').innerHTML=t.place.map((n,i)=>`<button id="p-${i}" data-p="${i}" aria-pressed="${i===place}">${n}</button>`).join('');
- dec.visible=deco;dec.userData.desk.visible=deco;folk.visible=ppl;posers.visible=ppl&&place!==2;S.background.set(stop==='all'?'#071034':'#04060f')};
+ dec.visible=deco;dec.userData.desk.visible=deco;folk.visible=ppl;posers.visible=ppl&&place!==2;for(const d of dancers)d[0].parent.visible=!(stop==='photo'&&place===0);S.background.set(stop==='all'?'#071034':'#04060f')};
 const pick=(k,now)=>{stop=k;if(k==='photo'&&!deco)deco=true;ui();size();go(now);$('s-'+k).scrollIntoView({block:'nearest',inline:'center'})};
 $('stops').onclick=e=>{const k=e.target.dataset.s;if(k){pick(k);try{history.replaceState(null,'','#'+k)}catch(_){}}};
 $('place').onclick=e=>{const k=e.target.dataset.p;if(k){place=+k;setWall();ui();go()}};
