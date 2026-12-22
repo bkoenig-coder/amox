@@ -30,7 +30,7 @@ const TXT={
 const V2=document.documentElement.dataset.v==='2',HERE=location.pathname.replace(/\/(index\.html)?$/,'');
 if(V2){const m=TXT.mn,e=TXT.en;m.h='Trinkhalle, хувилбар 2';e.h='Trinkhalle, version 2';
  m.note=m.note.replace('Баннераас','Хоёр баннераас');e.note=e.note.replace('the banner is a suggestion','the two banners is a suggestion');
- m.s.photo[1]='1 × 2 м босоо баннер, цонх талын буланд, тайзны хажууд. Хоёр талд нь бөмбөлөг.';e.s.photo[1]='A tall 1 × 2 m banner right in the corner by the windows, next to the stage. Balloons on both sides.';
+ m.s.photo[1]='1 × 2 м босоо баннер, цонх талын буланд хананд өлгөнө. Хоёр талд нь бөмбөлөг.';e.s.photo[1]='A tall 1 × 2 m banner hanging on the wall in the corner by the windows. Balloons on both sides.';
  m.s.stage[1]='DJ, Open Mic, азын сугалаа энд болно. DJ-ийн ард 2,1 × 1,4 м жижиг баннер, урд нь алтан 2027 бөмбөлөг.';e.s.stage[1]='DJ, open mic and the lottery happen here. A small 2.1 × 1.4 m banner hangs behind the DJ, with gold 2027 balloons in front.'}
 let lang='mn',stop='all',place=0,deco=true,ppl=true,party=false;
 
@@ -230,7 +230,7 @@ for(const[x,z]of highs){mesh(new T.CylinderGeometry(.2,.2,.008,28),redC,dec,x,1.
 // photo wall (faces +z in its own space)
 const wall=new T.Group();dec.add(wall);
 const printed=(p,url,w,h,y,z)=>{mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:load(url),color:C('#a6a0a0'),roughness:.9,envMapIntensity:.35}),p,0,y,z);mesh(new T.PlaneGeometry(w,h),M('#dcdcdc'),p,0,y,z-.01,0,Math.PI)};
-if(V2){printed(wall,HERE+'/banner-tall.jpg',1,2,1.2,0);box(wall,steel,1.1,.035,.035,0,2.22,-.03);for(const s of[-1,1]){box(wall,steel,.035,2.2,.035,s*.54,1.11,-.03);box(wall,steel,.05,.03,.5,s*.54,.015,0);garland(wall,t=>[s*(.66+.07*Math.sin(t*7+s)),.12+t*(s<0?2.1:1.7),.03],s<0?30:25,.1)}
+if(V2){printed(wall,HERE+'/banner-tall.jpg',1,2,1.32,0);cyl(wall,gold,.016,1.1,0,2.33,0).rotation.z=Math.PI/2;cyl(wall,gold,.012,1.04,0,.32,0).rotation.z=Math.PI/2;ball(wall,gold,.022,0,2.52,0);for(const s of[-1,1]){ball(wall,gold,.026,s*.55,2.33,0);const c=cyl(wall,pearl,.005,.56,s*.26,2.425,0);c.rotation.z=s*1.224;garland(wall,t=>[s*(.66+.07*Math.sin(t*7+s)),.12+t*(s<0?2.1:1.7),.03],s<0?30:25,.1)}
  box(wall,redC,1.3,.012,1.5,0,.008,.8);gift(wall,redB,gold,.26,-.62,.4,.3);gift(wall,pearl,gold,.2,.6,.38,-.4);shade(wall,0,.1,1.9,.9);
  const sb=new T.Group();sb.position.set(SX,SY,Z0+.2);dec.add(sb);printed(sb,'/trinkhalle-3d-3wg2gvxw/banner.jpg',2.1,1.4,2.12,0);box(sb,steel,2.2,.035,.035,0,2.84,-.03)}
 else{box(wall,steel,3.12,.04,.04,0,2.53,-.03);for(const s of[-1,1]){box(wall,steel,.04,2.55,.04,s*1.54,1.27,-.03);box(wall,steel,.05,.03,.6,s*1.54,.015,0)}
@@ -238,7 +238,7 @@ else{box(wall,steel,3.12,.04,.04,0,2.53,-.03);for(const s of[-1,1]){box(wall,ste
  mesh(new T.PlaneGeometry(3,2),M('#dcdcdc'),wall,0,1.5,-.01,0,Math.PI);
  for(const s of[-1,1])garland(wall,t=>[s*(1.66+.1*Math.sin(t*7+s)),.12+t*(s>0?2.5:2.0),.05],s>0?36:28,.125);
  box(wall,redC,3,.012,1.9,0,.008,1);gift(wall,redB,gold,.36,-1.2,.4,.3);gift(wall,pearl,gold,.27,-.85,.55,-.4);gift(wall,gold,redB,.3,1.2,.42,.5);shade(wall,0,.1,4,1)}
-const spots=V2?[[4.05,0,Z0+.7,-Math.PI/4]]:[[X0+.32,0,-5.45,Math.PI/2],[3.07,0,Z0+.35,0],[SX,SY-.02,Z0+.35,0]];
+const spots=V2?[[3.98,0,Z0+.05,0]]:[[X0+.32,0,-5.45,Math.PI/2],[3.07,0,Z0+.35,0],[SX,SY-.02,Z0+.35,0]];
 
 // ---------- guests ----------
 const skin=['#e0ac86','#d49a72','#c98d66','#e8b896'].map(c=>M(c,{roughness:.7})),hair=['#15100e','#221712','#0c0b0d'].map(c=>M(c,{roughness:.5})),cloth=['#14161f','#1b2450','#7a1530','#0e5a4a','#e9e4da','#c79a3c','#3c2258','#26262b','#20409a'].map(c=>M(c,{roughness:.75}));
@@ -280,7 +280,7 @@ const view={x:0,y:1.6,z:0,yaw:0,pitch:0},orb={a:innerWidth/innerHeight<.8?2.75:2
 const aim=(p,t)=>{const d=V(t[0]-p[0],t[1]-p[1],t[2]-p[2]);return{x:p[0],y:p[1],z:p[2],yaw:Math.atan2(-d.x,-d.z),pitch:Math.atan2(d.y,Math.hypot(d.x,d.z))}};
 const tall=()=>innerWidth/innerHeight<.8;
 const shot=()=>{const s=spots[place],n=[Math.sin(s[3]),Math.cos(s[3])],d=place===2?6.2:tall()?5.5:place?4.3:3.5;
- return{enter:()=>aim([.75,2.4,2.75],[-1.7,.95,-6]),stage:()=>aim([-1.2,2.4,tall()?-2.3:-3.1],[SX,1.05,-9]),bar:()=>tall()?aim([3.0,2.3,8.6],[.2,1.05,4.4]):aim([3.35,2.4,7.9],[-.2,1.05,4.9]),dately:()=>aim([1.75,1.6,2.9],[3.6,1.0,-3.2]),photo:()=>V2?aim(tall()?[1.75,1.55,-6.75]:[2.0,1.55,-7.1],[s[0],1.08,s[2]]):aim([Math.min(4.3,s[0]+n[0]*d+(place===1?-.5:0)),place===2?2.4:place===1&&tall()?2.15:1.62,s[2]+n[1]*d],[s[0],1.42,s[2]])}[stop]()};
+ return{enter:()=>aim([.75,2.4,2.75],[-1.7,.95,-6]),stage:()=>aim([-1.2,2.4,tall()?-2.3:-3.1],[SX,1.05,-9]),bar:()=>tall()?aim([3.0,2.3,8.6],[.2,1.05,4.4]):aim([3.35,2.4,7.9],[-.2,1.05,4.9]),dately:()=>aim([1.75,1.6,2.9],[3.6,1.0,-3.2]),photo:()=>V2?aim([3.6,1.8,tall()?-5.9:-6.3],[s[0]-.05,1.2,s[2]]):aim([Math.min(4.3,s[0]+n[0]*d+(place===1?-.5:0)),place===2?2.4:place===1&&tall()?2.15:1.62,s[2]+n[1]*d],[s[0],1.42,s[2]])}[stop]()};
 const setWall=()=>{const s=spots[place];wall.position.set(s[0],s[1],s[2]);wall.rotation.y=s[3];const n=V(Math.sin(s[3]),0,Math.cos(s[3]));key.position.copy(wall.position).addScaledVector(n,3).setY(3.05);key.target.position.copy(wall.position).setY(1.35);
  scrOn.visible=!V2&&place!==2;xV.visible=xD.visible=xF.visible=place!==1;posers.visible=place!==2};
 const go=(first)=>{const to=stop==='all'?null:shot();if(first||still){if(to)Object.assign(view,to);fly=null}else if(to){let from={...view};if(fly&&fly.orb||wasAll){from=aim([cam.position.x,cam.position.y,cam.position.z],[0,0,-1])}let dy=(to.yaw-from.yaw)%(2*Math.PI);if(dy>Math.PI)dy-=2*Math.PI;if(dy<-Math.PI)dy+=2*Math.PI;fly={from,to:{...to,yaw:from.yaw+dy},t:0}}wasAll=stop==='all'};
