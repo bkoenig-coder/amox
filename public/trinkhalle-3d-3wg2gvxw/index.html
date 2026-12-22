@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AMOX Шинэ жил 2027: танхимыг 3D-ээр</title>
 <meta name="description" content="AMOX Шинэ жил 2027: Badeschiff Wien, Trinkhalle танхимын 3D загвар.">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -42,12 +42,49 @@ footer>*{pointer-events:auto}
 small{display:block;font-size:13px;margin-top:8px;color:#cfd8ff}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#071034;z-index:5}
 #load[hidden]{display:none}
-@media(max-width:640px){header{padding:12px 14px 30px}footer{padding:40px 14px 12px}#side{right:10px;top:10px;gap:6px}#side button{font-size:13px;padding:0 10px}header p{display:none}#cap{font-size:14.5px}}
+#more,#info,#walk,#note .s{display:none}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hint{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:max-content;max-width:78vw;margin:0;padding:12px 18px;border-radius:12px;background:#071034e6;text-align:center;pointer-events:none}
+#hint[hidden]{display:none}
+@media(pointer:coarse),(max-width:640px){
+ #walk{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:200px;display:flex;flex-direction:column;gap:8px}
+ #walk button{width:56px;height:56px;padding:0;border-radius:50%;font-size:24px;font-weight:700;touch-action:none}
+}
+@media(max-width:640px),(max-height:500px){
+ header{padding:calc(8px + env(safe-area-inset-top)) 14px 26px calc(14px + env(safe-area-inset-left))}
+ header p{display:none}
+ #back{margin:0;font-size:14px}
+ h1{font-size:25px;max-width:68%}
+ #side{right:calc(10px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));gap:6px}
+ #more{display:block}
+ #side:not(.open) button:not(#more){display:none}
+ footer{padding:26px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+ #info{display:block;float:right;font-size:14px}
+ #cap{min-height:44px;margin:0 0 6px;font-size:15px;display:flow-root}
+ #cap b{line-height:44px}
+ footer:not(.open) #cap span{display:none}
+ footer.open #cap span{display:block;clear:both}
+ #stops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}
+ #place{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}
+ #stops button,#place button{white-space:normal;line-height:1.15;font-size:14px;padding:4px 6px}
+ #place button{font-size:13px;box-shadow:inset 0 0 0 1px #6f86e0}
+ #note{font-size:12px;margin-top:6px}
+ footer:not(.open) #note .f{display:none}
+ footer:not(.open) #note .s{display:inline}
+}
+@media(max-height:500px){
+ #stops{grid-template-columns:repeat(6,1fr)}
+ h1{font-size:22px;max-width:50%}
+ footer:not(.open) #note{display:none}
+ #walk{flex-direction:row}
+}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="3D view of the hall"></canvas>
 <header><a id="back" href="/events"></a><h1 id="h">Шинэ жил 2027, Trinkhalle</h1><p id="how"></p></header>
-<div id="side"><button id="lang">English</button><button id="deco" aria-pressed="true"></button><button id="ppl" aria-pressed="true"></button><button id="party" aria-pressed="false"></button></div>
-<footer><p id="cap" aria-live="polite"></p><div id="place" hidden></div><nav id="stops"></nav><small id="note"></small></footer>
+<div id="side"><button id="more" aria-expanded="false"></button><button id="lang">English</button><button id="deco" aria-pressed="true"></button><button id="ppl" aria-pressed="true"></button><button id="party" aria-pressed="false"></button></div>
+<div id="walk"><button id="wf"></button><button id="wb"></button></div>
+<p id="hint" hidden></p>
+<footer><button id="info" aria-expanded="false"></button><p id="cap" aria-live="polite"></p><div id="place" hidden></div><nav id="stops"></nav><small id="note"></small></footer>
 <div id="load"><p id="lt">3D танхимыг ачаалж байна…</p></div>
 <script src="/trinkhalle-3d-3wg2gvxw/three.min.js"></script>
 <script src="/trinkhalle-3d-3wg2gvxw/hall.js"></script>

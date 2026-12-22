@@ -5,6 +5,7 @@ const TXT={
  mn:{h:'Шинэ жил 2027, Trinkhalle',how:'Чирж эргэн тойрноо хараарай. Сумтай товч эсвэл хулганы дугуйгаар алхана.',
   deco:'Чимэглэл',ppl:'Зочид',party:'Бүжгийн гэрэл',lang:'English',back:'← AMOX арга хэмжээ',
   note:'Ойролцоо загвар: танхимын зураг, 180 м² талбайд үндэслэсэн, хэмжилт хийгээгүй. Баннераас бусад чимэглэл нь санал.',
+  more:'Сонголт',info:'Тайлбар',hide:'Хаах',ns:'Ойролцоо загвар. Чимэглэл нь санал.',hint:'Хуруугаараа чирж эргэн тойрноо хараарай. Товчоор алхана.',hint0:'Хуруугаараа чирж эргүүлээрэй. Доороос газраа сонгоно.',go:['Урагш алхах','Ухрах','Ойртуулах','Холдуулах'],
   err:'Энэ төхөөрөмж 3D дүрсийг харуулж чадсангүй. Өөр хөтчөөр нээж үзнэ үү.',
   place:['Хажуу ханан дээр','Тайзны хажууд','Тайзны ард'],
   s:{all:['Дээрээс','Танхим бүхэлдээ: нэг үзүүрт нь тайз, нөгөөд нь бар, дунд нь бүжгийн талбай. Чирж эргүүлээрэй.'],
@@ -16,6 +17,7 @@ const TXT={
  en:{h:'New Year 2027, Trinkhalle',how:'Drag to look around. Walk with the arrow keys or the mouse wheel.',
   deco:'Decorations',ppl:'Guests',party:'Dance lights',lang:'Монгол',back:'← AMOX events',
   note:'Approximate model based on venue photos and the 180 m² floor area, not measured. Everything except the banner is a suggestion.',
+  more:'Options',info:'Details',hide:'Close',ns:'Approximate model. Decorations are suggestions.',hint:'Drag to look around. Use the buttons to walk.',hint0:'Drag to turn the hall. Pick a place below.',go:['Walk forward','Walk back','Zoom in','Zoom out'],
   err:'This device could not show the 3D view. Please try another browser.',
   place:['On the side wall','Beside the stage','Behind the stage'],
   s:{all:['From above','The whole hall: stage at one end, bar at the other, dance floor between. Drag to turn it.'],
@@ -207,7 +209,7 @@ tree(dec,-3.95,Z0+1.05,2.05,SY);tree(dec,-3.95,3.25,2.1);gift(dec,blueB,gold,.32
 garland(dec,t=>[SX-2.45-.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);garland(dec,t=>[SX+2.45+.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);
 // DJ desk
 {const g=new T.Group();g.position.set(SX,SY,Z0+1.15);S.add(g);box(g,dark,1.7,.9,.6,0,.45,0);box(g,steel,1.72,.03,.62,0,.91,0);for(const k of[-.5,.5]){mesh(new T.CylinderGeometry(.16,.16,.03,28),black,g,k,.95,0);glow(g,'#4b7bff',.22,k,.98,.1,.6)}box(g,dark,.4,.05,.4,0,.95,0);
- const f=new T.Group();g.add(f);dec.userData.desk=f;box(f,blueC,1.74,.9,.02,0,.45,.315);const l=load('/trinkhalle-3d-3wg2gvxw/logo.png');mesh(new T.PlaneGeometry(1.1,1.1),new T.MeshBasicMaterial({map:l,transparent:true,color:C('#e8e8f2')}),f,.0,.47,.33)}
+ const f=new T.Group();g.add(f);dec.userData.desk=f;box(f,blueC,1.74,.9,.02,0,.45,.315);const l=load('/trinkhalle-3d-3wg2gvxw/logo.webp');mesh(new T.PlaneGeometry(1.1,1.1),new T.MeshBasicMaterial({map:l,transparent:true,color:C('#e8e8f2')}),f,.0,.47,.33)}
 // mic
 {cyl(venue,dark,.012,1.45,SX+1.5,SY+.72,Z0+1.6);cyl(venue,dark,.14,.02,SX+1.5,SY+.01,Z0+1.6);ball(venue,steel,.035,SX+1.5,SY+1.48,Z0+1.63)}
 // lottery table
@@ -273,21 +275,27 @@ const setWall=()=>{const s=spots[place];wall.position.set(s[0],s[1],s[2]);wall.r
  scrOn.visible=place!==2;xV.visible=xD.visible=xF.visible=place!==1;posers.visible=place!==2};
 const go=(first)=>{const to=stop==='all'?null:shot();if(first||still){if(to)Object.assign(view,to);fly=null}else if(to){let from={...view};if(fly&&fly.orb||wasAll){from=aim([cam.position.x,cam.position.y,cam.position.z],[0,0,-1])}let dy=(to.yaw-from.yaw)%(2*Math.PI);if(dy>Math.PI)dy-=2*Math.PI;if(dy<-Math.PI)dy+=2*Math.PI;fly={from,to:{...to,yaw:from.yaw+dy},t:0}}wasAll=stop==='all'};
 let wasAll=false;
-const ui=()=>{const t=TXT[lang];document.documentElement.lang=lang;$('h').textContent=t.h;$('how').textContent=t.how;$('note').textContent=t.note;$('back').textContent=t.back;for(const k of['lang','deco','ppl','party'])$(k).textContent=t[k];
+// phone extras: options menu, details, walk buttons, first hint
+const labels=t=>{const o=$('side').classList.contains('open'),d=document.querySelector('footer').classList.contains('open'),a=stop==='all';
+ $('more').textContent=o?t.hide:t.more;$('more').setAttribute('aria-expanded',o);$('info').textContent=d?t.hide:t.info;$('info').setAttribute('aria-expanded',d);
+ $('wf').textContent=a?'+':'↑';$('wb').textContent=a?'−':'↓';$('wf').setAttribute('aria-label',t.go[a?2:0]);$('wb').setAttribute('aria-label',t.go[a?3:1]);$('hint').textContent=a?t.hint0:t.hint};
+$('more').onclick=()=>{$('side').classList.toggle('open');labels(TXT[lang])};
+$('info').onclick=()=>{document.querySelector('footer').classList.toggle('open');labels(TXT[lang]);size()};
+const ui=()=>{const t=TXT[lang];document.documentElement.lang=lang;$('h').textContent=t.h;$('how').textContent=t.how;$('note').innerHTML=`<span class="f">${t.note}</span><span class="s">${t.ns}</span>`;labels(t);$('back').textContent=t.back;for(const k of['lang','deco','ppl','party'])$(k).textContent=t[k];
  $('deco').setAttribute('aria-pressed',deco);$('ppl').setAttribute('aria-pressed',ppl);$('party').setAttribute('aria-pressed',party);
- $('cap').innerHTML=`<b>${t.s[stop][0]}</b>${t.s[stop][1]}`;
+ $('cap').innerHTML=`<b>${t.s[stop][0]}</b><span>${t.s[stop][1]}</span>`;
  $('stops').innerHTML=Object.keys(t.s).map(k=>`<button id="s-${k}" data-s="${k}" aria-pressed="${k===stop}">${t.s[k][0]}</button>`).join('');
  $('place').hidden=stop!=='photo';$('place').innerHTML=t.place.map((n,i)=>`<button id="p-${i}" data-p="${i}" aria-pressed="${i===place}">${n}</button>`).join('');
  dec.visible=deco;dec.userData.desk.visible=deco;folk.visible=ppl;posers.visible=ppl&&place!==2;for(const d of dancers)d[0].parent.visible=!(stop==='photo'&&place===0);S.background.set(stop==='all'?'#071034':'#04060f')};
 const pick=(k,now)=>{stop=k;if(k==='photo'&&!deco)deco=true;ui();size();go(now);$('s-'+k).scrollIntoView({block:'nearest',inline:'center'})};
 $('stops').onclick=e=>{const k=e.target.dataset.s;if(k){pick(k);try{history.replaceState(null,'','#'+k)}catch(_){}}};
-$('place').onclick=e=>{const k=e.target.dataset.p;if(k){place=+k;setWall();ui();go()}};
-$('lang').onclick=()=>{lang=lang==='mn'?'en':'mn';ui()};$('deco').onclick=()=>{deco=!deco;ui()};$('ppl').onclick=()=>{ppl=!ppl;ui()};$('party').onclick=()=>{party=!party;ui()};
+$('place').onclick=e=>{const k=e.target.dataset.p;if(k){place=+k;setWall();ui();size();go()}};
+$('lang').onclick=()=>{lang=lang==='mn'?'en':'mn';ui();size()};$('deco').onclick=()=>{deco=!deco;ui()};$('ppl').onclick=()=>{ppl=!ppl;ui()};$('party').onclick=()=>{party=!party;ui()};
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TXT.mn.s[k])pick(k)});
 // look and walk
 const cv=$('c'),ptr=new Map();let pinch=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const walk=(f,s)=>{if(stop==='all'){orb.r=clamp(orb.r-f*3,8,34);return}fly=null;view.x=clamp(view.x-Math.sin(view.yaw)*f+Math.cos(view.yaw)*s,X0+.6,X1-.5);view.z=clamp(view.z-Math.cos(view.yaw)*f-Math.sin(view.yaw)*s,Z0+2.6,6.3)};
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);pinch=0};
+cv.onpointerdown=e=>{$('hint').hidden=true;if($('side').classList.contains('open'))$('more').click();cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);pinch=0};
 cv.onpointermove=e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)walk((d-pinch)*.012,0);pinch=d;return}
  if(stop==='all'){orb.a-=dx*.006;orb.e=clamp(orb.e+dy*.005,.25,1.5)}else{fly=null;view.yaw+=dx*.0038;view.pitch=clamp(view.pitch+dy*.0032,-1.1,1.1)}};
@@ -296,12 +304,16 @@ cv.addEventListener('wheel',e=>{e.preventDefault();walk(-Math.sign(e.deltaY)*.35
 const keys={},map={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',ArrowRight:'r',KeyA:'a',KeyD:'d'};
 addEventListener('keydown',e=>{if(map[e.code]){keys[map[e.code]]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{delete keys[map[e.code]]});addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
-const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?74:60;const f=document.querySelector('footer').offsetHeight;cam.setViewOffset(w,h,0,(stop==='all'?.42:.16)*f,w,h);cam.updateProjectionMatrix()};addEventListener('resize',size);
+for(const[id,k]of[['wf','f'],['wb','b']]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[k]=1;$('hint').hidden=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{delete keys[k]};b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)walk(k==='f'?.5:-.5,0)}}
+addEventListener('pointerdown',()=>{$('hint').hidden=true},true);
+const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?74:60;const f=document.querySelector('footer').offsetHeight;cam.setViewOffset(w,h,0,(stop==='all'?.42:.16)*f,w,h);cam.updateProjectionMatrix();$('walk').style.bottom=f-14+'px'};addEventListener('resize',size);
 
-let last=0,mix=0;
-const frame=(ms)=>{const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;
+let last=0,mix=0,slow=0,seen=0,ratio=R.getPixelRatio();
+// drop the resolution a little when a phone cannot keep up
+const pace=ms=>{if(++seen<30||ms>250)return;slow=slow*.95+ms*.05;if(slow>38&&ratio>1){ratio=Math.max(1,ratio-.25);R.setPixelRatio(ratio);size();seen=0;slow=0}};
+const frame=(ms)=>{const t=ms/1000,raw=Math.min(.25,t-last||.016),dt=Math.min(.05,raw);pace((t-last)*1000);last=t;
  const sp=2.4*dt;if(keys.f)walk(sp,0);if(keys.b)walk(-sp,0);if(keys.a)walk(0,-sp);if(keys.d)walk(0,sp);if(keys.l||keys.r){const k=(keys.l?1:-1)*1.5*dt;if(stop==='all')orb.a+=k;else{fly=null;view.yaw+=k}}
- if(fly){fly.t=Math.min(1,fly.t+dt/1.5);const e=fly.t*fly.t*(3-2*fly.t);for(const k in fly.to)view[k]=fly.from[k]+(fly.to[k]-fly.from[k])*e;if(fly.t>=1)fly=null}
+ if(fly){fly.t=Math.min(1,fly.t+raw/1.5);const e=fly.t*fly.t*(3-2*fly.t);for(const k in fly.to)view[k]=fly.from[k]+(fly.to[k]-fly.from[k])*e;if(fly.t>=1)fly=null}
  if(stop==='all'){const r=orb.r*(tall()?1.35:1);cam.position.set(Math.sin(orb.a)*Math.cos(orb.e)*r,Math.sin(orb.e)*r,Math.cos(orb.a)*Math.cos(orb.e)*r);cam.lookAt(0,tall()?-1:-.8,0)}
  else{cam.position.set(view.x,view.y,view.z);cam.rotation.set(view.pitch,view.yaw,0,'YXZ')}
  mix+=((party?1:0)-mix)*Math.min(1,dt*3);const beat=still?.7:.5+.5*Math.sin(t*6.5);
@@ -314,6 +326,8 @@ const frame=(ms)=>{const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;
 {const k=location.hash.slice(1);if(TXT.mn.s[k])stop=k}
 ui();size();setWall();go(true);
 window.HALL={orb,set:o=>{if('place'in o)place=o.place;if('deco'in o)deco=o.deco;if('party'in o){party=o.party;mix=+party}setWall();pick(o.stop||stop,true);frame(performance.now())},R,view,pick,draw:()=>frame(performance.now())};
-T.DefaultLoadingManager.onLoad=()=>{$('load').hidden=true};setTimeout(()=>{$('load').hidden=true},6000);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault()});cv.addEventListener('webglcontextrestored',()=>location.reload());
+const ready=()=>{if($('load').hidden)return;$('load').hidden=true;if(matchMedia('(pointer:coarse),(max-width:640px)').matches){$('hint').hidden=false;setTimeout(()=>{$('hint').hidden=true},5000)}};
+T.DefaultLoadingManager.onLoad=ready;setTimeout(ready,4000);
 R.setAnimationLoop(frame);
 }
