@@ -24,7 +24,7 @@ const TXT={
    stage:['Stage','DJ, open mic and the lottery happen here. Gold 2027 balloons, a tree, and our design on the screen.'],
    bar:['Bar','The 6 metre bar runs lengthwise behind the white posts. Guests order from the window side. Fir garland and warm lights along the front edge.'],
    dately:['Dately tables','Blue runners and LED candles on the tables by the windows, for Dately and for sitting down.']}}};
-let lang='mn',stop='enter',place=0,deco=true,ppl=true,party=false;
+let lang='mn',stop='all',place=0,deco=true,ppl=true,party=false;
 
 const fail=()=>{$('load').hidden=false;$('lt').textContent=TXT[lang].err};
 let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){fail();throw e}
