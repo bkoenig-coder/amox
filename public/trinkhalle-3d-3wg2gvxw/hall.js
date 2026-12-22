@@ -13,7 +13,7 @@ const TXT={
    photo:['Зургийн булан','3 × 2 м баннер, доод ирмэг нь шалнаас 50 см өндөрт. Хоёр талд нь бөмбөлөг. Байрлалыг нь сонгож үзээрэй:'],
    stage:['Тайз','DJ, Open Mic, азын сугалаа энд болно. Алтан 2027 бөмбөлөг, гацуур мод, дэлгэц дээр манай дизайн.'],
    bar:['Бар','6 метр урт бар цагаан багануудын ард уртаашаа байрладаг. Цонхны талаас нь захиална. Урд ирмэгээр нь гацуур мөчир, шар гэрэл.'],
-   dately:['Dately ширээ','Цонхны дагуух ширээнүүд дээр цэнхэр даавуу, LED лаа. Dately болон сууж ярилцах газар.']}},
+   dately:['Dately ширээ','Цонхны дагуух ширээнүүд дээр улаан даавуу, LED лаа. Dately болон сууж ярилцах газар.']}},
  en:{h:'New Year 2027, Trinkhalle',how:'Drag to look around. Walk with the arrow keys or the mouse wheel.',
   deco:'Decorations',ppl:'Guests',party:'Dance lights',lang:'Монгол',back:'← AMOX events',
   note:'Approximate model based on venue photos and the 180 m² floor area, not measured. Everything except the banner is a suggestion.',
@@ -25,7 +25,7 @@ const TXT={
    photo:['Photo wall','The 3 × 2 m banner with its bottom edge 50 cm above the floor and balloons on both sides. Try a position:'],
    stage:['Stage','DJ, open mic and the lottery happen here. Gold 2027 balloons, a tree, and our design on the screen.'],
    bar:['Bar','The 6 metre bar runs lengthwise behind the white posts. Guests order from the window side. Fir garland and warm lights along the front edge.'],
-   dately:['Dately tables','Blue runners and LED candles on the tables by the windows, for Dately and for sitting down.']}}};
+   dately:['Dately tables','Red runners and LED candles on the tables by the windows, for Dately and for sitting down.']}}};
 let lang='mn',stop='all',place=0,deco=true,ppl=true,party=false;
 
 const fail=()=>{$('load').hidden=false;$('lt').textContent=TXT[lang].err};
@@ -33,7 +33,7 @@ let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){fail();
 const phone=Math.min(innerWidth,innerHeight)<600;
 R.setPixelRatio(Math.min(devicePixelRatio||1,phone?1.6:2));
 R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-const S=new T.Scene();S.background=new T.Color('#071034');
+const S=new T.Scene();S.background=new T.Color('#2a060c');
 const cam=new T.PerspectiveCamera(62,1,.05,120);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed=7;const rnd=(a=1,b)=>{seed=(seed*16807)%2147483647;const r=seed/2147483647;return b===undefined?r*a:a+r*(b-a)};
@@ -109,7 +109,7 @@ const curtM=(()=>{const t=tex(256,16,(g,w)=>{for(let i=0;i<w;i++){const k=.45+.5
 for(const x of[SX-1.95,SX+1.95])mesh(new T.PlaneGeometry(1.1,2.75),curtM,venue,x,SY+1.38,Z0+.06);
 const screen=new T.Group();venue.add(screen);
 const scrT=tex(1280,720,g=>{drawScreen(g)});
-function drawScreen(g){const r=g.createRadialGradient(640,330,40,640,360,760);r.addColorStop(0,'#1c43c8');r.addColorStop(1,'#071034');g.fillStyle=r;g.fillRect(0,0,1280,720);
+function drawScreen(g){const r=g.createRadialGradient(640,330,40,640,360,760);r.addColorStop(0,'#d3182b');r.addColorStop(1,'#4a0610');g.fillStyle=r;g.fillRect(0,0,1280,720);
  for(let i=0;i<150;i++){g.fillStyle=i%3?'#fbdc8c':'#fff';g.globalAlpha=.3+rnd(.7);g.beginPath();const e=rnd()>.5?rnd(280):1000+rnd(280);g.arc(e,rnd(720),1.5+rnd(4),0,7);g.fill()}g.globalAlpha=1;
  g.textAlign='center';g.fillStyle='#fff';g.font='700 76px "Cormorant Garamond",Georgia,serif';g.fillText('Шинэ жилийн мэнд!',640,200);g.fillStyle='#fbdc8c';g.font='700 300px Cinzel,"Times New Roman",serif';g.fillText('2027',640,500);g.fillStyle='#fff';g.font='700 48px Montserrat,sans-serif';g.fillText('AMOX',640,620)}
 document.fonts&&document.fonts.load('700 76px "Cormorant Garamond"','Шинэ 2027').then(()=>document.fonts.load('700 48px Montserrat')).then(()=>document.fonts.load('700 300px Cinzel','2027')).then(()=>{drawScreen(scrT.image.getContext('2d'));scrT.needsUpdate=true}).catch(()=>{});
@@ -184,7 +184,7 @@ for(const z of zs)if(z<WZ0)swag(venue,V(X0+.2,H-.42,z+.12),V(PX-.1,H-.42,z+.12),
 [[.6,2.45,-2],[-3.7,2.5,-1],[-3.6,2.5,2],[2.9,2.15,-3],[3,2.15,2.1],[2.4,2.3,4.6]].forEach(a=>paperStar(a[0],a[1],a[2],1.05));
 
 // ---------- our decorations ----------
-const gold=M('#e2b04a',{metalness:1,roughness:.24,envMapIntensity:1.5}),blueB=M('#1636b4',{roughness:.22,metalness:.25,envMapIntensity:1.1}),navyB=M('#0b1c66',{roughness:.22,metalness:.25,envMapIntensity:1.1}),pearl=M('#f3ece2',{roughness:.25,envMapIntensity:.9}),blueC=M('#1230a0',{roughness:.95}),balls=[gold,blueB,pearl,navyB];
+const gold=M('#e2b04a',{metalness:1,roughness:.24,envMapIntensity:1.5}),redB=M('#c3121f',{roughness:.22,metalness:.25,envMapIntensity:1.1}),wineB=M('#7a0d17',{roughness:.22,metalness:.25,envMapIntensity:1.1}),pearl=M('#f3ece2',{roughness:.25,envMapIntensity:.9}),redC=M('#b01220',{roughness:.95}),balls=[gold,redB,pearl,wineB];
 const garland=(p,path,n,r=.13)=>{for(let i=0;i<n;i++){const q=path(i/n);ball(p,balls[Math.floor(rnd(4))],r*rnd(.6,1.35),q[0]+rnd(-.12,.12),q[1]+rnd(-.08,.08),q[2]+rnd(-.1,.14),1.12)}};
 // fairy lights zigzag under the main ceiling
 {const pts=[];for(let i=0;i<3;i++){const z=zs[i],n=zs[i+1];pts.push(...sag(V(X0+.2,H-.3,z),V(PX-.1,H-.3,n),.38,34),...sag(V(PX-.1,H-.3,z),V(X0+.2,H-.3,n),.38,34))}
@@ -194,14 +194,14 @@ const garland=(p,path,n,r=.13)=>{for(let i=0;i<n;i++){const q=path(i/n);ball(p,b
 // hanging snowflakes and baubles
 const flake=(()=>{const g=tex(256,256,(g)=>{g.translate(128,128);g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=9;for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-116);for(const[y,l]of[[-48,26],[-80,30]]){g.moveTo(-l,y-l*.8);g.lineTo(0,y);g.lineTo(l,y-l*.8)}g.stroke()}});return new T.MeshStandardMaterial({map:g,alphaTest:.35,side:2,color:C('#ffffff'),emissive:C('#8fa6ff'),emissiveIntensity:.18,roughness:.5})})();
 const spin=[];
-for(let i=0;i<30;i++){const x=rnd(X0+.5,PX-.2),z=rnd(-7.2,2.4),l=rnd(.35,.75),s=rnd(.22,.4);if(zs.some(q=>Math.abs(q-z)<.3))continue;box(dec,seat,.004,l,.004,x,H-l/2,z);if(i%3){const o=mesh(plG,flake,dec,x,H-l-s/2,z,0,rnd(3));o.scale.set(s,s,1);spin.push(o)}else ball(dec,i%2?gold:blueB,rnd(.06,.1),x,H-l-.08,z)}
+for(let i=0;i<30;i++){const x=rnd(X0+.5,PX-.2),z=rnd(-7.2,2.4),l=rnd(.35,.75),s=rnd(.22,.4);if(zs.some(q=>Math.abs(q-z)<.3))continue;box(dec,seat,.004,l,.004,x,H-l/2,z);if(i%3){const o=mesh(plG,flake,dec,x,H-l-s/2,z,0,rnd(3));o.scale.set(s,s,1);spin.push(o)}else ball(dec,i%2?gold:redB,rnd(.06,.1),x,H-l-.08,z)}
 // tree
 const tree=(p,x,z,h,y=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);const n=5;cyl(g,shelf,.05,.3,0,.15,0);for(let i=0;i<n;i++){const t=i/n;mesh(new T.ConeGeometry(h*.27*(1-t*.78),h*.36,14),fir,g,0,.25+h*(.14+t*.72),0)}
  const pts=[];for(let i=0;i<190;i++){const t=Math.sqrt(rnd()),r=h*.325*t+.04,a=rnd(6.283);pts.push(V(Math.cos(a)*r,.2+h*(1-t*.94),Math.sin(a)*r))}bulbs(g,pts,'#ffc56a',.11);
  for(let i=0;i<34;i++){const t=Math.sqrt(rnd(.1,1)),r=h*.31*t+.02,a=rnd(6.283);ball(g,balls[i%3],.05,Math.cos(a)*r,.2+h*(1-t*.94),Math.sin(a)*r)}
  const s=mesh(starG,new T.MeshStandardMaterial({color:C('#ffdf8a'),emissive:C('#ffb52e'),emissiveIntensity:.8,side:2}),g,0,h+.3,0);s.scale.setScalar(.7);glow(g,'#ffc56a',1,0,h+.3,.05,.5);shade(g,0,0,h*.9,h*.9);return g};
 const gift=(p,m,r,s,x,z,ry=0,y=0)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;p.add(g);box(g,m,s,s*.8,s,0,s*.4,0);box(g,r,s*1.02,s*.82,s*.16,0,s*.41,0);box(g,r,s*.16,s*.82,s*1.02,0,s*.41,0);for(const k of[-1,1]){const o=mesh(new T.TorusGeometry(s*.14,s*.035,8,16),r,g,k*s*.13,s*.9,0,0,0,k*.5)}shade(g,0,0,s*1.7,s*1.7)};
-tree(dec,-3.95,Z0+1.05,2.05,SY);tree(dec,-3.95,3.25,2.1);gift(dec,blueB,gold,.32,-3.35,2.95,.4);
+tree(dec,-3.95,Z0+1.05,2.05,SY);tree(dec,-3.95,3.25,2.1);gift(dec,redB,gold,.32,-3.35,2.95,.4);
 // 2027 foil numbers in front of the stage
 {const g=new T.Group();g.position.set(SX,.42,Z0+2.28);dec.add(g);const P=a=>new T.CatmullRomCurve3(a.map(q=>V(q[0],q[1],0)),false,'catmullrom',.35);
  const d2=[[-.2,.6],[-.17,.76],[0,.86],[.17,.77],[.18,.6],[.05,.38],[-.2,.1],[-.2,.04],[-.1,.03],[.23,.03]],d7=[[-.21,.84],[.05,.84],[.2,.84],[.2,.78],[.1,.5],[-.04,.03]];
@@ -209,25 +209,25 @@ tree(dec,-3.95,Z0+1.05,2.05,SY);tree(dec,-3.95,3.25,2.1);gift(dec,blueB,gold,.32
 garland(dec,t=>[SX-2.45-.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);garland(dec,t=>[SX+2.45+.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);
 // DJ desk
 {const g=new T.Group();g.position.set(SX,SY,Z0+1.15);S.add(g);box(g,dark,1.7,.9,.6,0,.45,0);box(g,steel,1.72,.03,.62,0,.91,0);for(const k of[-.5,.5]){mesh(new T.CylinderGeometry(.16,.16,.03,28),black,g,k,.95,0);glow(g,'#4b7bff',.22,k,.98,.1,.6)}box(g,dark,.4,.05,.4,0,.95,0);
- const f=new T.Group();g.add(f);dec.userData.desk=f;box(f,blueC,1.74,.9,.02,0,.45,.315);const l=load('/trinkhalle-3d-3wg2gvxw/logo.webp');mesh(new T.PlaneGeometry(1.1,1.1),new T.MeshBasicMaterial({map:l,transparent:true,color:C('#e8e8f2')}),f,.0,.47,.33)}
+ const f=new T.Group();g.add(f);dec.userData.desk=f;box(f,redC,1.74,.9,.02,0,.45,.315);const l=load('/trinkhalle-3d-3wg2gvxw/logo.webp');mesh(new T.PlaneGeometry(1.1,1.1),new T.MeshBasicMaterial({map:l,transparent:true,color:C('#e8e8f2')}),f,.0,.47,.33)}
 // mic
 {cyl(venue,dark,.012,1.45,SX+1.5,SY+.72,Z0+1.6);cyl(venue,dark,.14,.02,SX+1.5,SY+.01,Z0+1.6);ball(venue,steel,.035,SX+1.5,SY+1.48,Z0+1.63)}
 // lottery table
-{const x=.75,z=-7.1;box(dec,blueC,1,.78,.6,x+.0,.39,z);box(dec,gold,1.02,.03,.62,x,.79,z);const b=box(dec,new T.MeshPhysicalMaterial({color:C('#dfe8ff'),transparent:true,opacity:.28,roughness:.05}),.34,.34,.34,x-.22,.98,z);for(let i=0;i<16;i++)box(dec,i%2?pearl:gold,.09,.01,.05,x-.22+rnd(-.12,.12),.84+rnd(.14),z+rnd(-.12,.12),rnd(3)).rotation.x=rnd(1);gift(dec,blueB,gold,.24,x+.22,z,.3,.8);shade(dec,x,z,1.7,1.2)}
+{const x=.75,z=-7.1;box(dec,redC,1,.78,.6,x+.0,.39,z);box(dec,gold,1.02,.03,.62,x,.79,z);const b=box(dec,new T.MeshPhysicalMaterial({color:C('#dfe8ff'),transparent:true,opacity:.28,roughness:.05}),.34,.34,.34,x-.22,.98,z);for(let i=0;i<16;i++)box(dec,i%2?pearl:gold,.09,.01,.05,x-.22+rnd(-.12,.12),.84+rnd(.14),z+rnd(-.12,.12),rnd(3)).rotation.x=rnd(1);gift(dec,redB,gold,.24,x+.22,z,.3,.8);shade(dec,x,z,1.7,1.2)}
 // tables: runners, LED candles, small baubles
 const candle=(x,y,z,p=dec)=>{cyl(p,pearl,.03,.1,x,y+.05,z);ball(p,lampIn,.014,x,y+.12,z,1.6);glow(p,'#ffb65a',.3,x,y+.13,z,.75)};
-const dress=(p,x,z,L)=>{box(p,blueC,.34,.008,L+.04,x,.782,z);for(const s of[-1,1])box(p,blueC,.34,.2,.008,x,.68,z+s*(L/2+.02));candle(x,.785,z-L*.27,p);candle(x,.785,z+L*.27,p);ball(p,gold,.05,x+.07,.835,z+.05);ball(p,blueB,.04,x-.05,.825,z-.06);ball(p,pearl,.035,x+.01,.82,z+.17)};
+const dress=(p,x,z,L)=>{box(p,redC,.34,.008,L+.04,x,.782,z);for(const s of[-1,1])box(p,redC,.34,.2,.008,x,.68,z+s*(L/2+.02));candle(x,.785,z-L*.27,p);candle(x,.785,z+L*.27,p);ball(p,gold,.05,x+.07,.835,z+.05);ball(p,redB,.04,x-.05,.825,z-.06);ball(p,pearl,.035,x+.01,.82,z+.17)};
 for(const z of lows)dress(dec,3.35,z,AL);dress(xD,3.35,-6.7,AL);for(const x of rows)dress(dec,x,NZ,NL);dress(yD,rows[0],YZ,NL);
-for(const[x,z]of highs){mesh(new T.CylinderGeometry(.2,.2,.008,28),blueC,dec,x,1.12,z);candle(x,1.12,z);ball(dec,gold,.035,x+.1,1.16,z+.04)}
+for(const[x,z]of highs){mesh(new T.CylinderGeometry(.2,.2,.008,28),redC,dec,x,1.12,z);candle(x,1.12,z);ball(dec,gold,.035,x+.1,1.16,z+.04)}
 // bar front
-{const a=[],X=CX+.46;for(let i=0;i<4;i++)a.push(...swag(dec,V(X,1.0,CZ0+i*1.5),V(X,1.0,CZ0+1.5+i*1.5),.24,46));bulbs(dec,a.filter((_,i)=>i%2===0).map(v=>v.clone().add(V(.07,0,0))),'#ffc56a',.12);for(let i=0;i<5;i++)ball(dec,i%2?gold:blueB,.075,X+.06,.95,CZ0+i*1.5)}
+{const a=[],X=CX+.46;for(let i=0;i<4;i++)a.push(...swag(dec,V(X,1.0,CZ0+i*1.5),V(X,1.0,CZ0+1.5+i*1.5),.24,46));bulbs(dec,a.filter((_,i)=>i%2===0).map(v=>v.clone().add(V(.07,0,0))),'#ffc56a',.12);for(let i=0;i<5;i++)ball(dec,i%2?gold:redB,.075,X+.06,.95,CZ0+i*1.5)}
 // photo wall (faces +z in its own space)
 const wall=new T.Group();dec.add(wall);
 {box(wall,steel,3.12,.04,.04,0,2.53,-.03);for(const s of[-1,1]){box(wall,steel,.04,2.55,.04,s*1.54,1.27,-.03);box(wall,steel,.05,.03,.6,s*1.54,.015,0)}
- mesh(new T.PlaneGeometry(3,2),new T.MeshStandardMaterial({map:load('/trinkhalle-3d-3wg2gvxw/banner.jpg'),roughness:.75,emissive:C('#ffffff'),emissiveMap:null,emissiveIntensity:0,envMapIntensity:.6}),wall,0,1.5,0).userData.b=1;
+ mesh(new T.PlaneGeometry(3,2),new T.MeshStandardMaterial({map:load('/trinkhalle-3d-3wg2gvxw/banner.jpg'),color:C('#a6a0a0'),roughness:.9,envMapIntensity:.35}),wall,0,1.5,0).userData.b=1;
  mesh(new T.PlaneGeometry(3,2),M('#dcdcdc'),wall,0,1.5,-.01,0,Math.PI);
  for(const s of[-1,1])garland(wall,t=>[s*(1.66+.1*Math.sin(t*7+s)),.12+t*(s>0?2.5:2.0),.05],s>0?36:28,.125);
- box(wall,blueC,3,.012,1.9,0,.008,1);gift(wall,blueB,gold,.36,-1.2,.4,.3);gift(wall,pearl,gold,.27,-.85,.55,-.4);gift(wall,gold,blueB,.3,1.2,.42,.5);shade(wall,0,.1,4,1)}
+ box(wall,redC,3,.012,1.9,0,.008,1);gift(wall,redB,gold,.36,-1.2,.4,.3);gift(wall,pearl,gold,.27,-.85,.55,-.4);gift(wall,gold,redB,.3,1.2,.42,.5);shade(wall,0,.1,4,1)}
 const spots=[[X0+.32,0,-5.45,Math.PI/2],[3.07,0,Z0+.35,0],[SX,SY-.02,Z0+.35,0]];
 
 // ---------- guests ----------
@@ -286,7 +286,7 @@ const ui=()=>{const t=TXT[lang];document.documentElement.lang=lang;$('h').textCo
  $('cap').innerHTML=`<b>${t.s[stop][0]}</b><span>${t.s[stop][1]}</span>`;
  $('stops').innerHTML=Object.keys(t.s).map(k=>`<button id="s-${k}" data-s="${k}" aria-pressed="${k===stop}">${t.s[k][0]}</button>`).join('');
  $('place').hidden=stop!=='photo';$('place').innerHTML=t.place.map((n,i)=>`<button id="p-${i}" data-p="${i}" aria-pressed="${i===place}">${n}</button>`).join('');
- dec.visible=deco;dec.userData.desk.visible=deco;folk.visible=ppl;posers.visible=ppl&&place!==2;for(const d of dancers)d[0].parent.visible=!(stop==='photo'&&place===0);S.background.set(stop==='all'?'#071034':'#04060f')};
+ dec.visible=deco;dec.userData.desk.visible=deco;folk.visible=ppl;posers.visible=ppl&&place!==2;for(const d of dancers)d[0].parent.visible=!(stop==='photo'&&place===0);S.background.set(stop==='all'?'#2a060c':'#0b0506')};
 const pick=(k,now)=>{stop=k;if(k==='photo'&&!deco)deco=true;ui();size();go(now);$('s-'+k).scrollIntoView({block:'nearest',inline:'center'})};
 $('stops').onclick=e=>{const k=e.target.dataset.s;if(k){pick(k);try{history.replaceState(null,'','#'+k)}catch(_){}}};
 $('place').onclick=e=>{const k=e.target.dataset.p;if(k){place=+k;setWall();ui();size();go()}};
