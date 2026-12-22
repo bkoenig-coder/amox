@@ -215,7 +215,7 @@ tree(dec,-3.95,Z0+1.05,2.05,SY);tree(dec,-3.95,3.25,2.1);gift(dec,redB,gold,.32,
 garland(dec,t=>[SX-2.45-.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);garland(dec,t=>[SX+2.45+.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);
 // DJ desk
 {const g=new T.Group();g.position.set(SX,SY,Z0+1.15);S.add(g);box(g,dark,1.7,.9,.6,0,.45,0);box(g,steel,1.72,.03,.62,0,.91,0);for(const k of[-.5,.5]){mesh(new T.CylinderGeometry(.16,.16,.03,28),black,g,k,.95,0);glow(g,'#4b7bff',.22,k,.98,.1,.6)}box(g,dark,.4,.05,.4,0,.95,0);
- const f=new T.Group();g.add(f);dec.userData.desk=f;box(f,redC,1.74,.9,.02,0,.45,.315);const l=load('/trinkhalle-3d-3wg2gvxw/logo.webp');mesh(new T.PlaneGeometry(1.1,1.1),new T.MeshBasicMaterial({map:l,transparent:true,color:C('#e8e8f2')}),f,.0,.47,.33)}
+ const f=new T.Group();g.add(f);dec.userData.desk=f;box(f,redC,1.74,.9,.02,0,.45,.315);}
 // mic
 {cyl(venue,dark,.012,1.45,SX+1.5,SY+.72,Z0+1.6);cyl(venue,dark,.14,.02,SX+1.5,SY+.01,Z0+1.6);ball(venue,steel,.035,SX+1.5,SY+1.48,Z0+1.63)}
 // lottery table
