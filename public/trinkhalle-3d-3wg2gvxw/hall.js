@@ -26,6 +26,12 @@ const TXT={
    stage:['Stage','DJ, open mic and the lottery happen here. Gold 2027 balloons, a tree, and our design on the screen.'],
    bar:['Bar','The 6 metre bar runs lengthwise behind the white posts. Guests order from the window side. Fir garland and warm lights along the front edge.'],
    dately:['Dately tables','Red runners and LED candles on the tables by the windows, for Dately and for sitting down.']}}};
+// version 2 (its own page, <html data-v="2">): small banner on the stage, tall banner as photo corner
+const V2=document.documentElement.dataset.v==='2',HERE=location.pathname.replace(/\/(index\.html)?$/,'');
+if(V2){const m=TXT.mn,e=TXT.en;m.h='Trinkhalle, хувилбар 2';e.h='Trinkhalle, version 2';
+ m.note=m.note.replace('Баннераас','Хоёр баннераас');e.note=e.note.replace('the banner is a suggestion','the two banners is a suggestion');
+ m.s.photo[1]='1 × 2 м босоо баннер, цонх талын буланд, тайзны хажууд. Хоёр талд нь бөмбөлөг.';e.s.photo[1]='A tall 1 × 2 m banner right in the corner by the windows, next to the stage. Balloons on both sides.';
+ m.s.stage[1]='DJ, Open Mic, азын сугалаа энд болно. DJ-ийн ард 2,1 × 1,4 м жижиг баннер, урд нь алтан 2027 бөмбөлөг.';e.s.stage[1]='DJ, open mic and the lottery happen here. A small 2.1 × 1.4 m banner hangs behind the DJ, with gold 2027 balloons in front.'}
 let lang='mn',stop='all',place=0,deco=true,ppl=true,party=false;
 
 const fail=()=>{$('load').hidden=false;$('lt').textContent=TXT[lang].err};
@@ -162,9 +168,9 @@ const legs=(p,m,x,z,w,d,h,y=0)=>{for(const a of[-1,1])for(const b of[-1,1]){cons
 const stool=(x,z)=>{mesh(new T.CylinderGeometry(.17,.17,.045,20),seat,venue,x,.74,z);legs(venue,dark,x,z,.24,.24,.74);shade(venue,x,z,.6,.6)};
 const highs=[[.75,-3.0],[.8,-.95]];
 for(const[x,z]of highs){box(venue,top,.7,.05,.7,x,1.09,z);legs(venue,dark,x,z,.6,.6,1.07);shade(venue,x,z,1.3,1.3);stool(x-.62,z+.1);stool(x+.6,z-.15);stool(x+.05,z+.62)}
-const lows=[-4.2,-1.7,.8],AL=2.3,xV=new T.Group(),xD=new T.Group(),xF=new T.Group(),yV=new T.Group(),yD=new T.Group(),yF=new T.Group();venue.add(xV,yV);dec.add(xD,yD);folk.add(xF,yF); // x*: table beside the stage, y*: table at the side wall, where the photo corner used to be
+const lows=V2?[-3.75,-1.25,1.25]:[-4.2,-1.7,.8],LZ=V2?-6.25:-6.7,AL=2.3,xV=new T.Group(),xD=new T.Group(),xF=new T.Group(),yV=new T.Group(),yD=new T.Group(),yF=new T.Group();venue.add(xV,yV);dec.add(xD,yD);folk.add(xF,yF); // x*: table beside the stage, y*: table at the side wall, where the photo corner used to be
 const aisle=(p,z)=>{box(p,grey,.8,.055,AL,3.35,.75,z);legs(p,dark,3.35,z,.66,AL-.2,.73);shade(p,3.35,z,1.9,3);box(p,top,.3,.05,AL-.1,2.62,.46,z);legs(p,dark,2.62,z,.2,AL-.3,.44);box(p,top,.42,.05,AL+.2,X1-.4,.46,z);box(p,orange,.42,.42,AL+.2,X1-.4,.23,z)};
-for(const z of lows)aisle(venue,z);aisle(xV,-6.7);
+for(const z of lows)aisle(venue,z);aisle(xV,LZ);
 // every long table seats 8, four on each side
 // rows of long wooden tables with chairs in the main hall, between the photo corner and the bar
 const NZ=1.0,NL=2.5,rows=[-3.55,-1.55,.4],plank=M('#8a7a66',{roughness:.75}),chairW=M('#b98a55',{roughness:.55});
@@ -194,7 +200,7 @@ const garland=(p,path,n,r=.13)=>{for(let i=0;i<n;i++){const q=path(i/n);ball(p,b
 // hanging snowflakes and baubles
 const flake=(()=>{const g=tex(256,256,(g)=>{g.translate(128,128);g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=9;for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-116);for(const[y,l]of[[-48,26],[-80,30]]){g.moveTo(-l,y-l*.8);g.lineTo(0,y);g.lineTo(l,y-l*.8)}g.stroke()}});return new T.MeshStandardMaterial({map:g,alphaTest:.35,side:2,color:C('#ffffff'),emissive:C('#8fa6ff'),emissiveIntensity:.18,roughness:.5})})();
 const spin=[];
-for(let i=0;i<30;i++){const x=rnd(X0+.5,PX-.2),z=rnd(-7.2,2.4),l=rnd(.35,.75),s=rnd(.22,.4);if(zs.some(q=>Math.abs(q-z)<.3))continue;box(dec,seat,.004,l,.004,x,H-l/2,z);if(i%3){const o=mesh(plG,flake,dec,x,H-l-s/2,z,0,rnd(3));o.scale.set(s,s,1);spin.push(o)}else ball(dec,i%2?gold:redB,rnd(.06,.1),x,H-l-.08,z)}
+for(let i=0;i<30;i++){const x=rnd(X0+.5,PX-.2),z=rnd(-7.2,2.4),l=rnd(.35,.75),s=rnd(.22,.4);if(zs.some(q=>Math.abs(q-z)<.3)||V2&&x>-3.1&&x<.3&&z<-2.6)continue;box(dec,seat,.004,l,.004,x,H-l/2,z);if(i%3){const o=mesh(plG,flake,dec,x,H-l-s/2,z,0,rnd(3));o.scale.set(s,s,1);spin.push(o)}else ball(dec,i%2?gold:redB,rnd(.06,.1),x,H-l-.08,z)}
 // tree
 const tree=(p,x,z,h,y=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);const n=5;cyl(g,shelf,.05,.3,0,.15,0);for(let i=0;i<n;i++){const t=i/n;mesh(new T.ConeGeometry(h*.27*(1-t*.78),h*.36,14),fir,g,0,.25+h*(.14+t*.72),0)}
  const pts=[];for(let i=0;i<190;i++){const t=Math.sqrt(rnd()),r=h*.325*t+.04,a=rnd(6.283);pts.push(V(Math.cos(a)*r,.2+h*(1-t*.94),Math.sin(a)*r))}bulbs(g,pts,'#ffc56a',.11);
@@ -217,18 +223,22 @@ garland(dec,t=>[SX-2.45-.12*Math.sin(t*9),.15+t*2.5,Z0+2.1],34);garland(dec,t=>[
 // tables: runners, LED candles, small baubles
 const candle=(x,y,z,p=dec)=>{cyl(p,pearl,.03,.1,x,y+.05,z);ball(p,lampIn,.014,x,y+.12,z,1.6);glow(p,'#ffb65a',.3,x,y+.13,z,.75)};
 const dress=(p,x,z,L)=>{box(p,redC,.34,.008,L+.04,x,.782,z);for(const s of[-1,1])box(p,redC,.34,.2,.008,x,.68,z+s*(L/2+.02));candle(x,.785,z-L*.27,p);candle(x,.785,z+L*.27,p);ball(p,gold,.05,x+.07,.835,z+.05);ball(p,redB,.04,x-.05,.825,z-.06);ball(p,pearl,.035,x+.01,.82,z+.17)};
-for(const z of lows)dress(dec,3.35,z,AL);dress(xD,3.35,-6.7,AL);for(const x of rows)dress(dec,x,NZ,NL);dress(yD,rows[0],YZ,NL);
+for(const z of lows)dress(dec,3.35,z,AL);dress(xD,3.35,LZ,AL);for(const x of rows)dress(dec,x,NZ,NL);dress(yD,rows[0],YZ,NL);
 for(const[x,z]of highs){mesh(new T.CylinderGeometry(.2,.2,.008,28),redC,dec,x,1.12,z);candle(x,1.12,z);ball(dec,gold,.035,x+.1,1.16,z+.04)}
 // bar front
 {const a=[],X=CX+.46;for(let i=0;i<4;i++)a.push(...swag(dec,V(X,1.0,CZ0+i*1.5),V(X,1.0,CZ0+1.5+i*1.5),.24,46));bulbs(dec,a.filter((_,i)=>i%2===0).map(v=>v.clone().add(V(.07,0,0))),'#ffc56a',.12);for(let i=0;i<5;i++)ball(dec,i%2?gold:redB,.075,X+.06,.95,CZ0+i*1.5)}
 // photo wall (faces +z in its own space)
 const wall=new T.Group();dec.add(wall);
-{box(wall,steel,3.12,.04,.04,0,2.53,-.03);for(const s of[-1,1]){box(wall,steel,.04,2.55,.04,s*1.54,1.27,-.03);box(wall,steel,.05,.03,.6,s*1.54,.015,0)}
+const printed=(p,url,w,h,y,z)=>{mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:load(url),color:C('#a6a0a0'),roughness:.9,envMapIntensity:.35}),p,0,y,z);mesh(new T.PlaneGeometry(w,h),M('#dcdcdc'),p,0,y,z-.01,0,Math.PI)};
+if(V2){printed(wall,HERE+'/banner-tall.jpg',1,2,1.2,0);box(wall,steel,1.1,.035,.035,0,2.22,-.03);for(const s of[-1,1]){box(wall,steel,.035,2.2,.035,s*.54,1.11,-.03);box(wall,steel,.05,.03,.5,s*.54,.015,0);garland(wall,t=>[s*(.66+.07*Math.sin(t*7+s)),.12+t*(s<0?2.1:1.7),.03],s<0?30:25,.1)}
+ box(wall,redC,1.3,.012,1.5,0,.008,.8);gift(wall,redB,gold,.26,-.62,.4,.3);gift(wall,pearl,gold,.2,.6,.38,-.4);shade(wall,0,.1,1.9,.9);
+ const sb=new T.Group();sb.position.set(SX,SY,Z0+.2);dec.add(sb);printed(sb,'/trinkhalle-3d-3wg2gvxw/banner.jpg',2.1,1.4,2.12,0);box(sb,steel,2.2,.035,.035,0,2.84,-.03)}
+else{box(wall,steel,3.12,.04,.04,0,2.53,-.03);for(const s of[-1,1]){box(wall,steel,.04,2.55,.04,s*1.54,1.27,-.03);box(wall,steel,.05,.03,.6,s*1.54,.015,0)}
  mesh(new T.PlaneGeometry(3,2),new T.MeshStandardMaterial({map:load('/trinkhalle-3d-3wg2gvxw/banner.jpg'),color:C('#a6a0a0'),roughness:.9,envMapIntensity:.35}),wall,0,1.5,0).userData.b=1;
  mesh(new T.PlaneGeometry(3,2),M('#dcdcdc'),wall,0,1.5,-.01,0,Math.PI);
  for(const s of[-1,1])garland(wall,t=>[s*(1.66+.1*Math.sin(t*7+s)),.12+t*(s>0?2.5:2.0),.05],s>0?36:28,.125);
  box(wall,redC,3,.012,1.9,0,.008,1);gift(wall,redB,gold,.36,-1.2,.4,.3);gift(wall,pearl,gold,.27,-.85,.55,-.4);gift(wall,gold,redB,.3,1.2,.42,.5);shade(wall,0,.1,4,1)}
-const spots=[[X0+.32,0,-5.45,Math.PI/2],[3.07,0,Z0+.35,0],[SX,SY-.02,Z0+.35,0]];
+const spots=V2?[[4.05,0,Z0+.7,-Math.PI/4]]:[[X0+.32,0,-5.45,Math.PI/2],[3.07,0,Z0+.35,0],[SX,SY-.02,Z0+.35,0]];
 
 // ---------- guests ----------
 const skin=['#e0ac86','#d49a72','#c98d66','#e8b896'].map(c=>M(c,{roughness:.7})),hair=['#15100e','#221712','#0c0b0d'].map(c=>M(c,{roughness:.5})),cloth=['#14161f','#1b2450','#7a1530','#0e5a4a','#e9e4da','#c79a3c','#3c2258','#26262b','#20409a'].map(c=>M(c,{roughness:.75}));
@@ -243,11 +253,11 @@ const person=(x,z,ry,o={})=>{const g=new T.Group();g.position.set(x,o.y||0,z);g.
 person(SX,Z0+.62,0,{y:SY,dress:false,dj:1,dance:.3});
 for(let i=0;i<14;i++){const a=i*2.4,r=.7*Math.sqrt(i+.6);const px=.02+Math.cos(a)*r*.48,pz=-5.5+Math.sin(a)*r*.72;person(px,pz,rnd(6.28),{dance:1,up:i%3===0})}
 {const[x,z]=highs[0];person(x-.62,z-.45,.9,{hold:1});person(x+.5,z+.6,-2.4,{hold:1})}
-for(const z of[...lows,-6.7]){const n=folk.children.length;for(let i=0;i<4;i++){const d=-.84+i*.56;person(2.62,z+d,Math.PI/2,{sit:1});person(X1-.42,z+d,-Math.PI/2,{sit:1})}if(z<-6)for(const p of folk.children.slice(n))xF.add(p)}
+for(const z of[...lows,LZ]){const n=folk.children.length;for(let i=0;i<4;i++){const d=-.84+i*.56;person(2.62,z+d,Math.PI/2,{sit:1});person(X1-.42,z+d,-Math.PI/2,{sit:1})}if(z<-6)for(const p of folk.children.slice(n))xF.add(p)}
 const diners=(x,Z)=>{for(let i=0;i<4;i++){const z=Z-.93+i*.62;person(x+.6,z,-Math.PI/2,{sit:1});person(x>-3?x-.6:X0+.4,z,Math.PI/2,{sit:1})}};
 for(const x of rows)diners(x,NZ);{const n=folk.children.length;diners(rows[0],YZ);for(const p of folk.children.slice(n))yF.add(p)}
 person(-.1,5.75,Math.PI/2,{dress:false,dj:1});person(-.1,7.0,Math.PI/2,{dj:1});for(const z of[3.7,4.3,6.3])person(CX+.95+rnd(.15),z,-Math.PI/2+rnd(-.35,.35),{hold:1});
-const posers=new T.Group();{const n=folk.children.length;[[-1.12,.95],[-.68,.85],[1.0,.9]].forEach(([x,z],i)=>person(x,z,i===2?-.25:.2,{dress:i!==1,hold:i===2}));for(const p of folk.children.slice(n))posers.add(p);wall.add(posers)}
+const posers=new T.Group();{const n=folk.children.length;(V2?[[-.68,.75],[.66,.8]]:[[-1.12,.95],[-.68,.85],[1.0,.9]]).forEach(([x,z],i)=>person(x,z,i===2?-.25:.2,{dress:i!==1,hold:i===2}));for(const p of folk.children.slice(n))posers.add(p);wall.add(posers)}
 
 // ---------- join still objects that share a material, so phones draw far fewer pieces ----------
 const join=(root,skip=()=>false)=>{root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert(),by=new Map();
@@ -270,9 +280,9 @@ const view={x:0,y:1.6,z:0,yaw:0,pitch:0},orb={a:innerWidth/innerHeight<.8?2.75:2
 const aim=(p,t)=>{const d=V(t[0]-p[0],t[1]-p[1],t[2]-p[2]);return{x:p[0],y:p[1],z:p[2],yaw:Math.atan2(-d.x,-d.z),pitch:Math.atan2(d.y,Math.hypot(d.x,d.z))}};
 const tall=()=>innerWidth/innerHeight<.8;
 const shot=()=>{const s=spots[place],n=[Math.sin(s[3]),Math.cos(s[3])],d=place===2?6.2:tall()?5.5:place?4.3:3.5;
- return{enter:()=>aim([.75,2.4,2.75],[-1.7,.95,-6]),stage:()=>aim([-1.2,2.4,tall()?-2.3:-3.1],[SX,1.05,-9]),bar:()=>tall()?aim([3.0,2.3,8.6],[.2,1.05,4.4]):aim([3.35,2.4,7.9],[-.2,1.05,4.9]),dately:()=>aim([1.75,1.6,2.9],[3.6,1.0,-3.2]),photo:()=>aim([Math.min(4.3,s[0]+n[0]*d+(place===1?-.5:0)),place===2?2.4:place===1&&tall()?2.15:1.62,s[2]+n[1]*d],[s[0],1.42,s[2]])}[stop]()};
+ return{enter:()=>aim([.75,2.4,2.75],[-1.7,.95,-6]),stage:()=>aim([-1.2,2.4,tall()?-2.3:-3.1],[SX,1.05,-9]),bar:()=>tall()?aim([3.0,2.3,8.6],[.2,1.05,4.4]):aim([3.35,2.4,7.9],[-.2,1.05,4.9]),dately:()=>aim([1.75,1.6,2.9],[3.6,1.0,-3.2]),photo:()=>V2?aim(tall()?[1.75,1.55,-6.75]:[2.0,1.55,-7.1],[s[0],1.08,s[2]]):aim([Math.min(4.3,s[0]+n[0]*d+(place===1?-.5:0)),place===2?2.4:place===1&&tall()?2.15:1.62,s[2]+n[1]*d],[s[0],1.42,s[2]])}[stop]()};
 const setWall=()=>{const s=spots[place];wall.position.set(s[0],s[1],s[2]);wall.rotation.y=s[3];const n=V(Math.sin(s[3]),0,Math.cos(s[3]));key.position.copy(wall.position).addScaledVector(n,3).setY(3.05);key.target.position.copy(wall.position).setY(1.35);
- scrOn.visible=place!==2;xV.visible=xD.visible=xF.visible=place!==1;posers.visible=place!==2};
+ scrOn.visible=!V2&&place!==2;xV.visible=xD.visible=xF.visible=place!==1;posers.visible=place!==2};
 const go=(first)=>{const to=stop==='all'?null:shot();if(first||still){if(to)Object.assign(view,to);fly=null}else if(to){let from={...view};if(fly&&fly.orb||wasAll){from=aim([cam.position.x,cam.position.y,cam.position.z],[0,0,-1])}let dy=(to.yaw-from.yaw)%(2*Math.PI);if(dy>Math.PI)dy-=2*Math.PI;if(dy<-Math.PI)dy+=2*Math.PI;fly={from,to:{...to,yaw:from.yaw+dy},t:0}}wasAll=stop==='all'};
 let wasAll=false;
 // phone extras: options menu, details, walk buttons, first hint
@@ -285,8 +295,8 @@ const ui=()=>{const t=TXT[lang];document.documentElement.lang=lang;$('h').textCo
  $('deco').setAttribute('aria-pressed',deco);$('ppl').setAttribute('aria-pressed',ppl);$('party').setAttribute('aria-pressed',party);
  $('cap').innerHTML=`<b>${t.s[stop][0]}</b><span>${t.s[stop][1]}</span>`;
  $('stops').innerHTML=Object.keys(t.s).map(k=>`<button id="s-${k}" data-s="${k}" aria-pressed="${k===stop}">${t.s[k][0]}</button>`).join('');
- $('place').hidden=stop!=='photo';$('place').innerHTML=t.place.map((n,i)=>`<button id="p-${i}" data-p="${i}" aria-pressed="${i===place}">${n}</button>`).join('');
- dec.visible=deco;dec.userData.desk.visible=deco;folk.visible=ppl;posers.visible=ppl&&place!==2;for(const d of dancers)d[0].parent.visible=!(stop==='photo'&&place===0);S.background.set(stop==='all'?'#2a060c':'#0b0506')};
+ $('place').hidden=V2||stop!=='photo';$('place').innerHTML=t.place.map((n,i)=>`<button id="p-${i}" data-p="${i}" aria-pressed="${i===place}">${n}</button>`).join('');
+ dec.visible=deco;dec.userData.desk.visible=deco;folk.visible=ppl;posers.visible=ppl&&place!==2;for(const d of dancers)d[0].parent.visible=!(!V2&&stop==='photo'&&place===0);S.background.set(stop==='all'?'#2a060c':'#0b0506')};
 const pick=(k,now)=>{stop=k;if(k==='photo'&&!deco)deco=true;ui();size();go(now);$('s-'+k).scrollIntoView({block:'nearest',inline:'center'})};
 $('stops').onclick=e=>{const k=e.target.dataset.s;if(k){pick(k);try{history.replaceState(null,'','#'+k)}catch(_){}}};
 $('place').onclick=e=>{const k=e.target.dataset.p;if(k){place=+k;setWall();ui();size();go()}};
